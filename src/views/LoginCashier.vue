@@ -1,7 +1,8 @@
 <template>
   <div class="login-wrapper d-flex align-items-center justify-content-center">
     <div class="row w-100 align-items-center">
-      <!-- Bagian kiri -->
+      
+      <!-- Bagian Kiri -->
       <div class="col-md-6 text-section text-center text-md-start mb-4 mb-md-0">
         <h1 class="fw-bold text-white">Login Cashier</h1>
         <p class="text-light mt-3">
@@ -26,29 +27,13 @@
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
           />
         </div>
-
-        <!-- QR Code -->
-        <div class="qr-section mt-5 text-center">
-          <h4 class="text-white fw-bold mb-3">📱 Akses Cepat via QR Code</h4>
-          <div class="d-flex flex-column align-items-center gap-4">
-            <div>
-              <h6 class="text-light">🔐 Login</h6>
-              <!-- QR Code hanya ke domain utama -->
-              <qrcode-vue :value="baseUrl" :size="140" level="H" />
-            </div>
-            <div>
-              <h6 class="text-light">🍔 Foods</h6>
-              <!-- QR Code hanya ke domain utama -->
-              <qrcode-vue :value="baseUrl" :size="140" level="H" />
-            </div>
-          </div>
-        </div>
       </div>
 
       <!-- Form Login -->
       <div class="col-md-6 d-flex justify-content-center">
         <div class="card login-card shadow-lg p-4 rounded-4">
           <h3 class="text-primary fw-bold text-center mb-3">🔐 Login</h3>
+
           <form @submit.prevent="login">
             <div class="mb-3 text-start">
               <label class="form-label">Email</label>
@@ -60,6 +45,7 @@
                 required
               />
             </div>
+
             <div class="mb-3 text-start">
               <label class="form-label">Password</label>
               <input
@@ -71,7 +57,11 @@
               />
             </div>
 
-            <button type="submit" class="btn btn-gradient w-100 rounded-3 py-2 fw-bold" :disabled="loading">
+            <button
+              type="submit"
+              class="btn btn-gradient w-100 rounded-3 py-2 fw-bold"
+              :disabled="loading"
+            >
               Login
             </button>
           </form>
@@ -96,20 +86,14 @@
 </template>
 
 <script>
-import QrcodeVue from "qrcode.vue";
-
 export default {
   name: "LoginView",
-  components: { QrcodeVue },
   data() {
     return {
       email: "",
       password: "",
       loading: false,
       backendUrl: "https://backend-kulineran-complited.vercel.app",
-
-      // ✅ QR Code hanya menampilkan URL ini
-      baseUrl: "https://poskulineran.netlify.app"
     };
   },
   methods: {
@@ -127,6 +111,7 @@ export default {
 
         const text = await res.text();
         let data;
+
         try {
           data = JSON.parse(text);
         } catch {
@@ -163,36 +148,32 @@ export default {
 .login-wrapper {
   min-height: 100vh;
   background: linear-gradient(135deg, #d1d409, #60efff);
-  padding: 40px;
+  padding: 40px 20px;
 }
 
+/* CARD LOGIN */
 .login-card {
   width: 100%;
-  max-width: 420px;
+  max-width: 430px;
   background: #ffffffee;
   backdrop-filter: blur(8px);
   border: none;
   animation: fadeIn 0.8s ease;
 }
 
+/* BUTTON GRADIENT */
 .btn-gradient {
   background: linear-gradient(90deg, #0061ff, #60efff);
   color: white;
   border: none;
+  transition: 0.3s;
 }
 .btn-gradient:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(96, 104, 117, 0.4);
 }
 
-.qr-section {
-  background: rgba(255, 255, 255, 0.2);
-  padding: 20px;
-  border-radius: 12px;
-  width: fit-content;
-  margin: 0 auto;
-}
-
+/* LOADING OVERLAY */
 .overlay {
   position: fixed;
   top: 0;
@@ -206,6 +187,7 @@ export default {
   z-index: 9999;
 }
 
+/* ANIMATION */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -214,6 +196,17 @@ export default {
   to {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .login-wrapper {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+  .text-section h1 {
+    font-size: 28px;
   }
 }
 </style>

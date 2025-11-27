@@ -52,24 +52,24 @@
       <div v-if="page === 'dashboard' && !loading" class="dashboard mt-4">
         <div class="row g-3">
           <div class="col-md-4">
-            <div class="card-summary blue">
+            <div class="card-summary">
               <h6>Penghasilan Hari Ini</h6>
               <h3>{{ formatRupiah(omzet) }}</h3>
-              <i class="fas fa-wallet icon"></i>
+              <i class="fas fa-wallet icon text-gold"></i>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="card-summary green">
+            <div class="card-summary">
               <h6>Total Transaksi</h6>
               <h3>{{ totalTransaksi }}</h3>
-              <i class="fas fa-receipt icon"></i>
+              <i class="fas fa-receipt icon text-gold"></i>
             </div>
           </div>
           <div class="col-md-4">
-            <div class="card-summary orange">
+            <div class="card-summary">
               <h6>Pelanggan Hari Ini</h6>
               <h3>{{ pelangganHariIni }}</h3>
-              <i class="fas fa-users icon"></i>
+              <i class="fas fa-users icon text-gold"></i>
             </div>
           </div>
         </div>
@@ -89,11 +89,12 @@
   </div>
 
   <div v-else class="table-responsive">
-    <table class="table table-striped table-hover align-middle text-center shadow-sm">
+    <table class="table table-dark table-hover align-middle text-center shadow-sm">
       <thead class="table-dark">
         <tr>
           <th>#</th>
           <th>Nama Pelanggan</th>
+          <th>Email</th>
           <th>No Meja</th>
           <th>Menu</th>
           <th>Total</th>
@@ -106,6 +107,7 @@
         <tr v-for="(order, index) in latestOrders" :key="order._id || index">
           <td>{{ index + 1 }}</td>
           <td>{{ order.customerName || order.user?.name || 'Tidak Diketahui' }}</td>
+          <td>{{ order.customerEmail || order.email || order.user?.email || '-' }}</td>
           <td>
             <span v-if="order.items && order.items.length">
               {{ order.items.map(i => i.noMeja || '-').join(', ') }}
@@ -328,6 +330,10 @@
             <span>{{ cashierName }}</span>
           </div>
           <div class="d-flex justify-content-between small">
+            <span>Email Pelanggan</span>
+            <span>{{ receiptData.customerEmail || '-' }}</span>
+          </div>
+          <div class="d-flex justify-content-between small">
             <span>Waktu</span>
             <span>{{ formatDate(receiptData.createdAt) }}</span>
           </div>
@@ -546,6 +552,7 @@ export default {
           createdAt: o.createdAt || new Date().toISOString()
         })) : [];
       } catch (err) { console.error(err); this.latestOrders = []; }
+      console.log("Fetched orders:", this.latestOrders); // DEBUG: Check if email exists in orders
     },
 
     async fetchSalesReport() {
@@ -585,12 +592,24 @@ export default {
 
     refreshDashboardStats() {
       this.totalTransaksi = this.latestOrders.length;
-      const doneOrders = this.latestOrders.filter(o => o.status === "done");
-      this.omzet = doneOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
-      const today = new Date().toISOString().slice(0,10);
-      const customersToday = this.latestOrders
-        .filter(o => o.createdAt?.slice(0,10) === today)
-        .map(o => o.customerName || o.user?.name || "Tidak Diketahui");
+      
+      // Get today's date in local time (YYYY-MM-DD)
+      const d = new Date();
+      const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+      // Filter orders for today
+      const todayOrders = this.latestOrders.filter(o => {
+        if (!o.createdAt) return false;
+        const orderDate = new Date(o.createdAt);
+        const dateStr = `${orderDate.getFullYear()}-${String(orderDate.getMonth() + 1).padStart(2, '0')}-${String(orderDate.getDate()).padStart(2, '0')}`;
+        return dateStr === today;
+      });
+
+      // Sum amount of TODAY'S orders (include pending to show potential income)
+      this.omzet = todayOrders.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+      // Count customers today
+      const customersToday = todayOrders.map(o => o.customerName || o.user?.name || "Tidak Diketahui");
       this.pelangganHariIni = [...new Set(customersToday)].length;
     },
 
@@ -629,7 +648,8 @@ export default {
           payment,
           change,
           createdAt,
-          customerName: order.customerName || ""
+          customerName: order.customerName || "",
+          customerEmail: order.customerEmail || order.email || order.user?.email || ""
         };
 
         this.showReceipt = true;
@@ -912,36 +932,6 @@ export default {
   justify-content: center;
   z-index: 99999;
   padding: 20px;
-}
-
-.receipt-wrapper {
-  max-width: 380px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.receipt-box {
-  width: 340px;
-  background: white;
-  padding: 16px;
-  border-radius: 8px;
-  font-family: monospace;
-  font-size: 12.5px;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-  color: #222;
-}
-
-.receipt-box .receipt-header h3 {
-  margin-bottom: 2px;
-}
-.receipt-box .receipt-header p { margin:0; }
-
-.receipt-item { margin-bottom: 8px; }
-
-.total-row {
-  font-size: 14px;
   font-weight: 700;
   margin-top: 6px;
 }

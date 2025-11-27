@@ -319,122 +319,23 @@ export default {
   box-shadow: 0 6px 15px rgba(255, 91, 132, 0.3);
 }
 
-/* ============= PAGE WRAPPER ============= */
 .home-view {
   min-height: 100vh;
-  background: #f8f9fa;
+  background: linear-gradient(160deg, #ffedf0 0%, #f0f8ff 100%);
   font-family: "Poppins", sans-serif;
 }
 
-/* ============= HEADER ============= */
-.page-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #333;
-}
-
-.current-date {
-  font-size: 13px;
-  color: #8b8b8b !important;
-}
-
-/* ============= CATEGORY BUTTON LIKE MENU KITA ============= */
-.category-btn {
-  background: #ffffff;
-  border: 1.8px solid #06b39a;
-  color: #06b39a;
-  margin: 4px;
-  padding: 7px 26px;
-  border-radius: 20px;
-  font-weight: 600;
-  font-size: 14px;
-  transition: 0.3s ease;
-}
-
-.category-btn.active,
-.category-btn:hover {
-  background: #06b39a;
-  color: white;
-  box-shadow: 0 4px 10px rgba(6, 179, 154, 0.3);
-}
-
-/* ============= SEARCH BAR BULAT ============= */
 .search-bar {
-  border-radius: 25px;
-  background: white;
-  border: 1px solid #e0e0e0;
-  padding-left: 10px;
+  border-radius: 50px;
+  background-color: #fff;
 }
 
 .search-input {
   border: none;
-  box-shadow: none;
-  font-size: 14px;
 }
 
-.search-input:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-/* Icon Search */
 .search-icon {
-  background: #06b39a;
+  background: #ff5b84;
   color: white;
-  border-radius: 0 25px 25px 0;
 }
-
-/* ============= CARD PRODUK (FEEL LIKE MENU KITA) ============= */
-.col-md-4 {
-  display: flex;
-  justify-content: center;
-}
-
-.card-product {
-  background: white !important;
-  border-radius: 14px !important;
-  border: none !important;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-  transition: 0.25s ease;
-}
-
-.card-product:hover {
-  transform: translateY(-3px);
-}
-
-/* ============= MODAL ============= */
-.modal-backdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.modal-content {
-  background: white;
-  padding: 20px;
-  width: 100%;
-  max-width: 450px;
-  border-radius: 15px;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
-}
-
-/* FORM */
-.form-control {
-  border-radius: 10px;
-}
-
-/* BUTTONS */
-.btn-warning, .btn-danger, .btn-success {
-  border-radius: 10px;
-  padding: 7px;
-  font-weight: 600;
-}
-
 </style>

@@ -1,48 +1,59 @@
-.route-link-exact-active {
-    font-weight: bold;
-    
-}
-#app {
-    font-family: 'Montserrat', sans-serif;
-}
-.poppins-thin {
-  font-family: "Poppins", sans-serif;
-  font-weight: 100;
-  font-style: normal;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 
-.btn-succes {
-    background-color: #6ee4a9;
-
+:root {
+    --primary-gold: #D4AF37;
+    --primary-gold-hover: #b5952f;
+    --bg-dark: #1a1a1a;
+    --bg-surface: #2d2d2d;
+    --text-light: #f5f5f5;
+    --text-muted: #a0a0a0;
+    --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.15);
 }
 
-
-.badge-succes {
-    background-color: #38d285;
-    
-}
-.card-product {
-    border-radius: 15px;
-
-}
-.card-img-top {
-
-    border-top-right-radius: 15px;
-    border-top-left-radius: 15px;
-
-}
-.breadcrumb {
-    background-color: transparent;
-    padding: 0;
-
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
 }
 
-.breadcrumb-item.active {
-
-    font-weight: bold;
-    color: black;
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-gold);
 }
 
-.img-fluid {
-    border-radius: 15px;
+.btn-luxury {
+    background: linear-gradient(45deg, var(--primary-gold), #F2D06B);
+    color: #000;
+    font-weight: 600;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-luxury:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    color: #000;
+}
+
+.text-gold {
+    color: var(--primary-gold) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-surface);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-gold);
 }

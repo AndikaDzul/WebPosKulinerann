@@ -1,9 +1,10 @@
 <template>
   <div class="card mb-5">
     <img
-      :src="require(`@/assets/images/${product.gambar}`)"
+      :src="imageSrc"
       class="card-img-top"
       :alt="product.nama"
+      style="height: 200px; object-fit: cover;"
     />
     <div class="card-body">
       <h5 class="card-title">{{ product.nama }}</h5>
@@ -21,7 +22,7 @@
 
       <!-- Keterangan -->
       <div class="mb-2">
-        <label for="ket">Masukkan Keterangan & Nama Pengguna</label>
+        <label for="ket">Masukkan Keterangan</label>
         <textarea
           v-model="keterangan"
           class="form-control"
@@ -138,6 +139,18 @@ export default {
     totalHarga() {
       return this.cart.reduce((t, i) => t + i.harga * i.jumlah, 0);
     },
+    imageSrc() {
+      const img = this.product.gambar || this.product.image;
+      if (!img) return "https://via.placeholder.com/300?text=No+Image";
+      if (img.startsWith("http") || img.startsWith("data:")) {
+        return img;
+      }
+      try {
+        return require(`@/assets/images/${img}`);
+      } catch (e) {
+        return "https://via.placeholder.com/300?text=Image+Not+Found";
+      }
+    }
   },
   mounted() {
     this.loadCart();
@@ -175,6 +188,7 @@ export default {
           id: this.product.id,
           nama: this.product.nama,
           harga: this.product.harga,
+          gambar: this.product.gambar || this.product.image,
           jumlah: this.jumlah,
           keterangan: this.keterangan,
           noMeja: this.noMeja,

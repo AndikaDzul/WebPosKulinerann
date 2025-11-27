@@ -25,6 +25,9 @@ import OrderHistory from '../views/OrderHistory.vue'; // ✅ import OrderHistory
 import LoginCashier from '../views/LoginCashier.vue';
 import CashierDashboard from '../views/CashierDashboard.vue';
 
+// 👩‍🍳 Admin / Manajemen Menu
+import MenuManagement from '../views/MenuManagement.vue'; // ✅ import MenuManagement
+
 const routes = [
   { path: '/', redirect: '/login' },
 
@@ -51,6 +54,9 @@ const routes = [
 
   // ✅ Order History
   { path: '/order-history', name: 'OrderHistory', component: OrderHistory, meta: { requiresAuth: true } },
+
+  // 👩‍🍳 Menu Management (Admin)
+  { path: '/menu-management', name: 'MenuManagement', component: MenuManagement, meta: { requiresAuth: true } },
 
   // KASIR LOGIN
   { path: '/login-cashier', name: 'LoginCashier', component: LoginCashier },

@@ -1,202 +1,296 @@
 <template>
-  <div class="home">
+  <div class="home-luxury">
     <AppNavbar />
 
-    <div class="container">
-      <!-- Hero Section -->
-      <Hero />
-
-      <!-- Section Title -->
-      <div class="d-flex justify-content-between align-items-center mt-4 mb-3">
-        <h2 class="mb-0">Best <strong>Foods</strong></h2>
-        <router-link to="/foods" class="btn btn-success">
-          <i class="bi bi-eye"></i> Lihat Semua
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content text-center animate-fade-up">
+        <h1 class="display-3 fw-bold mb-3 hero-title">Culinary</h1>
+        <p class="lead mb-4 hero-subtitle text-white">Experience culinary excellence in every bite.</p>
+        <router-link to="/foods" class="btn-luxury">
+          Explore Menu
         </router-link>
       </div>
+    </section>
 
-      <!-- 🎥 Video Best Foods -->
-      <div class="video-card mb-4 text-center">
-        <h4 class="fw-bold mb-3">🍽️ Nikmati Menu Andalan Kami</h4>
-        <video class="video-bestfoods shadow-lg" autoplay muted loop controls>
-          <source src="@/assets/images/best-foods.mp4" type="video/mp4" />
-          Browser Anda tidak mendukung video.
-        </video>
+    <div class="container my-5">
+      
+      <!-- CHEF'S SIGNATURE -->
+      <div class="section-header text-center mb-5 animate-on-scroll">
+        <h5 class="text-uppercase letter-spacing-2 text-white">Our Masterpieces</h5>
+        <h2 class="display-5 text-white">Kart's Foods</h2>
+        <div class="divider-gold mx-auto"></div>
       </div>
 
-      <!-- Informasi Restoran -->
-      <div class="info-card mb-4 p-4">
-        <div class="info-item">
-          <i class="bi bi-geo-alt-fill"></i>
-          <span>Jl. Prof Moch Yamien Gg. Sentosa</span>
-        </div>
-
-        <div class="info-item">
-          <i class="bi bi-clock-fill"></i>
-          <span>Senin - Jumat, 09.00 - 18.00</span>
-        </div>
-
-        <div class="info-item">
-          <i class="bi bi-telephone-fill"></i>
-          <span>0813-2223-3928</span>
-        </div>
-
-        <div class="info-item">
-          <i class="bi bi-envelope-fill"></i>
-          <span>dika70287@gmail.com</span>
-        </div>
-
-        <div class="info-item">
-          <i class="bi bi-instagram"></i>
-          <a href="https://www.instagram.com/dkzz4._?igsh=bHF5MndoMDN6emho" target="_blank">
-            @Andikadzulf
-          </a>
-        </div>
-
-        <div class="info-item">
-          <i class="bi bi-youtube"></i>
-          <a href="https://youtu.be/x02THLMXOmk?si=ZTR0MqcSJvNyusMo" target="_blank">
-            Your Restaurant Channel
-          </a>
-        </div>
-      </div>
-
-      <!-- Hubungi Kami -->
-      <div class="help-card mb-4 p-4 text-center">
-        <h4 class="mb-3">Butuh informasi lebih lanjut?</h4>
-        <p class="mb-4">
-          Tanya tentang apa pun yang kamu butuhkan, termasuk kustomisasi aplikasi,
-          harga hingga cara penggunaannya. Kami selalu ada jika kamu butuh bantuan.
-        </p>
-        <a
-          href="https://wa.me/6281322233928"
-          target="_blank"
-          class="btn btn-success btn-lg"
-        >
-          <i class="bi bi-whatsapp"></i> Chat via WhatsApp
-        </a>
-      </div>
-
-      <!-- Produk -->
       <div class="row g-4">
-        <div
-          class="col-12 col-sm-6 col-md-4 col-lg-3"
-          v-for="product in products"
-          :key="product.id"
-        >
-          <CardProduct :product="product" class="h-100" />
+        <div class="col-md-4 animate-on-scroll" v-for="(item, index) in featuredProducts" :key="item.id || index">
+          <div class="luxury-card h-100">
+            <div class="card-img-wrapper">
+              <img :src="resolveImage(item.gambar)" class="card-img-top" alt="Menu Item" @error="handleImgError">
+            </div>
+            <div class="card-body text-center p-4">
+              <h5 class="card-title text-white">{{ item.nama }}</h5>
+              <p class="card-text text-white small">{{ item.keterangan || 'Delicate and flavorful.' }}</p>
+              <div class="price-tag my-3 text-gold">{{ formatRupiah(item.harga) }}</div>
+              <router-link :to="'/foods/' + item.id" class="btn btn-outline-gold btn-sm">Order Now</router-link>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- OUR STORY / VIDEO -->
+      <div class="row align-items-center my-5 py-5 animate-on-scroll">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <div class="video-wrapper shadow-gold">
+            <video class="w-100 rounded" autoplay muted loop playsinline>
+              <source src="@/assets/images/best-foods.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+          <h2 class="mb-4 text-white">A Culinary Journey</h2>
+          <p class="text-white mb-4">
+            Founded with a passion for perfection, we bring you the finest ingredients sourced from around the globe. 
+            Our chefs craft each dish with precision and artistry, ensuring an unforgettable dining experience.
+          </p>
+          <div class="d-flex gap-4 info-icons">
+            <div class="text-center">
+              <i class="fas fa-award fa-2x text-gold mb-2"></i>
+              <p class="small text-uppercase">Award Winning</p>
+            </div>
+            <div class="text-center">
+              <i class="fas fa-leaf fa-2x text-gold mb-2"></i>
+              <p class="small text-uppercase">Fresh Ingredients</p>
+            </div>
+            <div class="text-center">
+              <i class="fas fa-wine-glass-alt fa-2x text-gold mb-2"></i>
+              <p class="small text-uppercase">Premium Bar</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
+
+    <!-- FOOTER -->
+    <footer class="luxury-footer py-5 mt-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4 text-center text-md-start">
+            <h3 class="mb-3">Karts Foods</h3>
+            <p class="text-muted small">
+              Elevating gastronomy to an art form. <br>
+              Jl. Prof Moch Yamien Gg. Sentosa
+            </p>
+          </div>
+          <div class="col-md-4 text-center">
+            <h5 class="mb-3 text-gold">Opening Hours</h5>
+            <p class="text-muted small m-0">Mon - Fri: 09:00 - 22:00</p>
+            <p class="text-muted small m-0">Sat - Sun: 10:00 - 23:00</p>
+          </div>
+          <div class="col-md-4 text-center text-md-end">
+            <h5 class="mb-3 text-gold">Connect</h5>
+            <div class="social-links">
+              <a href="#" class="text-muted me-3"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="text-muted me-3"><i class="fab fa-facebook"></i></a>
+              <a href="#" class="text-muted"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-5 pt-4 border-top border-secondary">
+          <small class="text-muted">&copy; 2025 Karts Foods. All Rights Reserved.</small>
+        </div>
+      </div>
+    </footer>
+
   </div>
 </template>
 
 <script>
 import AppNavbar from "@/components/AppNavbar.vue";
-import Hero from "@/components/Hero.vue";
-import CardProduct from "@/components/CardProduct.vue";
 import axios from "axios";
 
 export default {
   name: "HomeView",
-  components: {
-    AppNavbar,
-    Hero,
-    CardProduct,
-  },
+  components: { AppNavbar },
   data() {
     return {
       products: [],
     };
   },
-  methods: {
-    setProducts(data) {
-      this.products = data;
-    },
+  computed: {
+    featuredProducts() {
+      return this.products.slice(0, 3);
+    }
   },
   mounted() {
-    axios
-      .get("http://localhost:3000/best-products")
-      .then((response) => this.setProducts(response.data))
-      .catch((error) => console.error(error));
+    this.fetchProducts();
+    this.observeScroll();
+  },
+  methods: {
+    async fetchProducts() {
+      try {
+        const res = await axios.get("http://localhost:3000/best-products");
+        this.products = res.data;
+      } catch (err) {
+        console.error("Failed to fetch products", err);
+      }
+    },
+    formatRupiah(x) {
+      return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        minimumFractionDigits: 0,
+      }).format(x);
+    },
+    resolveImage(img) {
+      if (!img) return "https://via.placeholder.com/300?text=No+Image";
+      if (img.startsWith("http") || img.startsWith("data:")) return img;
+      try {
+        return require(`@/assets/images/${img}`);
+      } catch (e) {
+        return "https://via.placeholder.com/300?text=Image+Not+Found";
+      }
+    },
+    handleImgError(e) {
+      e.target.src = "https://via.placeholder.com/300x200?text=Karts+Foods";
+    },
+    observeScroll() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    }
   },
 };
 </script>
 
 <style scoped>
-.home {
-  background: #a4afb9;
-  min-height: 100vh;
+.home-luxury {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  overflow-x: hidden;
 }
 
-/* Video Best Foods */
-.video-card {
-  background: #fff;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-
-.video-bestfoods {
-  width: 100%;
-  max-width: 720px;
-  border-radius: 15px;
-}
-
-/* Card Info Restoran */
-.info-card {
-  background: linear-gradient(135deg, #28a745, #20c997);
-  color: #fff;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  transition: transform 0.2s ease-in-out;
-}
-
-.info-card:hover {
-  transform: translateY(-5px);
-}
-
-.info-item {
+/* HERO */
+.hero-section {
+  position: relative;
+  height: 80vh;
+  background: url('@/assets/images/hero.png') center/cover no-repeat; /* Ensure you have a hero-bg.jpg or fallback */
+  background-color: #111; /* Fallback */
   display: flex;
   align-items: center;
-  font-size: 1rem;
-  margin-bottom: 12px;
+  justify-content: center;
 }
 
-.info-item i {
-  font-size: 1.3rem;
-  margin-right: 10px;
+.hero-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
 }
 
-.info-item a {
-  color: #fff;
-  text-decoration: none;
-  transition: color 0.2s ease-in-out;
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 20px;
 }
 
-.info-item a:hover {
-  color: #ffe066;
+.hero-title {
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
-/* Card Hubungi Kami */
-.help-card {
-  background: #fff;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+/* CARDS */
+.luxury-card {
+  background: var(--bg-surface);
+  border: 1px solid rgba(32, 134, 218, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.help-card h4 {
-  font-weight: bold;
-  color: #333;
+.luxury-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-gold);
+  border-color: var(--primary-gold);
 }
 
-.help-card p {
-  color: #555;
-  font-size: 0.95rem;
+.card-img-wrapper {
+  height: 200px;
+  overflow: hidden;
 }
 
-.help-card .btn {
-  border-radius: 30px;
-  padding: 10px 25px;
-  font-size: 1.1rem;
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.luxury-card:hover .card-img-top {
+  transform: scale(1.1);
+}
+
+.btn-outline-gold {
+  color: var(--primary-gold);
+  border: 1px solid var(--primary-gold);
+  border-radius: 0;
+  transition: all 0.3s;
+}
+
+.btn-outline-gold:hover {
+  background: var(--primary-gold);
+  color: #000;
+}
+
+/* DIVIDER */
+.divider-gold {
+  width: 60px;
+  height: 3px;
+  background: var(--primary-gold);
+  margin-top: 15px;
+}
+
+/* ANIMATIONS */
+.animate-fade-up {
+  animation: fadeUp 1s ease-out;
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* FOOTER */
+.luxury-footer {
+  background: #0f0f0f;
+  border-top: 1px solid rgb(8, 6, 172)df;
+}
+
+.social-links a {
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--primary-gold) !important;
 }
 </style>

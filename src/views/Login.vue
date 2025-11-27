@@ -85,7 +85,7 @@ export default {
       password: "",
       loading: false,
       backendUrl: "https://backend-kulineran-complited.vercel.app",
-      frontendUrl: "http://192.168.0.121:8080",
+      frontendUrl: "https://kartsfoods.netlify.app",
       logo: Logo,
     };
   },
